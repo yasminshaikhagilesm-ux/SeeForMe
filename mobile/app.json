@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "SeeForMe",
+    "slug": "seeforme",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "seeforme",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.seeforme.app",
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SeeForMe uses your camera only when you capture a photo to describe surroundings, read text, or recognize currency and labels.",
+        "NSMicrophoneUsageDescription": "SeeForMe uses your microphone only while you speak a question or voice command.",
+        "NSLocationWhenInUseUsageDescription": "SeeForMe only accesses your location when you explicitly request assistance from a trusted contact and consent to share it."
+      }
+    },
+    "android": {
+      "package": "com.seeforme.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0D0F12",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.VIBRATE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0D0F12",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 96
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SeeForMe to access your camera when you ask it to inspect your surroundings or read text."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow SeeForMe to use your microphone when you speak voice questions."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow SeeForMe to share your approximate location only when you explicitly request Human Connect assistance."
+        }
+      ],
+      "expo-secure-store",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
+    }
+  }
+}
